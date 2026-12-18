@@ -8,6 +8,8 @@ A small security operations console with three parts:
 
 It started as two projects from Dylan Tombs' [*5 cyber security projects to do now*](https://dylantombs.github.io/guides/cyber/) (#1, the phishing hunter, and #3, the ML intrusion detector). I combined them into one site and added a third part for mobile phishing.
 
+**Live demo: [beaus-networking-kit.onrender.com](https://beaus-networking-kit.onrender.com)** (free hosting, so the first visit after a quiet spell takes about a minute to wake up)
+
 ![Dashboard](docs/screenshots/dashboard.jpg)
 
 ---
