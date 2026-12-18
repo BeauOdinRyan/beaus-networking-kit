@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beau’s Networking Kit</title>
+  <meta name="description" content="Beau’s Networking Kit: a three-part security console. Domain Watch hunts phishing look-alike domains; Traffic Analyst classifies network flows with a machine-learning intrusion detector; App Watch finds phishing Android apps.">
+  <meta name="theme-color" content="#070b12">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <div id="boot" class="boot" aria-live="polite">
+    <div class="boot-inner">
+      <div class="boot-logo"><span class="logo-mark"></span> BEAU’S NETWORKING KIT</div>
+      <div class="boot-lines" id="boot-lines"></div>
+      <div class="boot-bar"><span id="boot-bar"></span></div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/">
+        <span class="logo-mark"></span>
+        <span><b>Beau’s Networking Kit</b><small>mini SOC</small></span>
+      </a>
+      <nav class="nav" id="nav">
+        <div class="nav-group">Overview</div>
+        <a href="#/" data-route="overview"><i data-icon="grid"></i>Dashboard</a>
+        <div class="nav-group">Outside · Domain Watch</div>
+        <a href="#/domains" data-route="domains"><i data-icon="radar"></i>Look-alike hunter</a>
+        <a href="#/watch" data-route="watch"><i data-icon="eye"></i>Watchlist &amp; alerts</a>
+        <div class="nav-group">Inside · Traffic Analyst</div>
+        <a href="#/traffic" data-route="traffic"><i data-icon="pulse"></i>Live traffic</a>
+        <a href="#/analyse" data-route="analyse"><i data-icon="upload"></i>Analyse a capture</a>
+        <a href="#/model" data-route="model"><i data-icon="brain"></i>Model &amp; evaluation</a>
+        <div class="nav-group">Mobile · App Watch</div>
+        <a href="#/apps" data-route="apps"><i data-icon="phone"></i>Look-alike apps</a>
+        <a href="#/apk" data-route="apk"><i data-icon="package"></i>APK analyser</a>
+        <div class="nav-group">Project</div>
+        <a href="#/about" data-route="about"><i data-icon="info"></i>How it works</a>
+      </nav>
+      <div class="sidebar-foot" id="sys-status">
+        <div class="sys-row"><span class="dot"></span>Connecting…</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu"><i data-icon="menu"></i></button>
+        <div class="crumbs" id="crumbs">Dashboard</div>
+        <div class="top-pills" id="top-pills"></div>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-scrim" data-close></div>
+    <section class="drawer-panel" role="dialog" aria-modal="true">
+      <button class="icon-btn drawer-close" data-close aria-label="Close"><i data-icon="x"></i></button>
+      <div id="drawer-body"></div>
+    </section>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>
