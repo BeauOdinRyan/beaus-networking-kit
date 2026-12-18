@@ -1,0 +1,29 @@
+# Production: one small Linux VPS. Both containers use host networking so the
+# app can sniff the server's real network interface (live traffic module).
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    cap_add: [NET_RAW, NET_ADMIN]
+    env_file: .env
+    environment:
+      TRUST_PROXY: "1"
+    volumes:
+      - bnk-data:/data
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  bnk-data:
+  caddy-data:
+  caddy-config:

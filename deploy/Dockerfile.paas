@@ -1,0 +1,31 @@
+# Image for platforms that build from a repo and run the container for you
+# (Render's free tier, Railway, etc.). No raw-packet capture there, so the
+# "Live server traffic" tab stays off; everything else works. The platform's
+# proxy terminates HTTPS and tells us the port in $PORT.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    BNK_DATA_DIR=/tmp/bnk \
+    TRUST_PROXY=1
+
+RUN useradd -m -u 10001 bnk
+WORKDIR /srv
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY app ./app
+COPY agent ./agent
+COPY ml ./ml
+COPY data ./data
+COPY static ./static
+COPY tests ./tests
+
+# Train at build time so the image always ships a model matching the code, then test it.
+RUN python ml/train.py \
+ && BNK_DATA_DIR=/tmp/test-data python -m pytest -q -p no:cacheprovider tests \
+ && rm -rf /tmp/test-data && chown -R bnk /srv
+
+USER bnk
+EXPOSE 10000
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --proxy-headers --forwarded-allow-ips '*'"]

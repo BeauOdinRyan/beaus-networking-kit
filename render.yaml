@@ -1,0 +1,16 @@
+# Render Blueprint: free hosting for Beau's Networking Kit.
+# Render dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: beaus-networking-kit
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile.paas
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ADMIN_TOKEN        # unlocks the watchlist owner panel
+        generateValue: true
+      - key: DISCORD_WEBHOOK_URL # optional: paste a Discord webhook to get alerts
+        sync: false
