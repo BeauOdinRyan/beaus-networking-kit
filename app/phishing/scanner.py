@@ -127,12 +127,17 @@ async def run_scan(domain: str, emit: Emit, limit: int | None = None) -> dict:
             emit("progress", {"checked": checked, "total": total,
                               "registered": len(registered), "phase": phase})
 
-    async def check(p: dict) -> None:
+    retry: list[dict] = []
+
+    async def check(p: dict, gate: asyncio.Semaphore = sem, final: bool = False) -> None:
         nonlocal checked, timeouts
-        async with sem:
+        async with gate:
             try:
                 facts = await lookup(r, p["domain"])
-            except (dns.exception.Timeout, Exception):
+            except Exception:
+                if not final:
+                    retry.append(p)  # small hosts drop bursts of queries: try again, gently
+                    return
                 facts = None
                 timeouts += 1
         checked += 1
@@ -146,6 +151,10 @@ async def run_scan(domain: str, emit: Emit, limit: int | None = None) -> dict:
 
     original_task = asyncio.create_task(resolve_ips(r, domain))
     await asyncio.gather(*(check(p) for p in perms))
+    if retry:
+        emit("log", {"msg": f"Retrying {len(retry)} slow lookups at a gentler pace", "level": "info"})
+        gentle = asyncio.Semaphore(max(4, settings.dns_concurrency // 8))
+        await asyncio.gather(*(check(p, gentle, final=True) for p in retry))
     progress(force=True)
     if timeouts:
         emit("log", {"msg": f"{timeouts} lookups timed out and were skipped", "level": "warn"})
